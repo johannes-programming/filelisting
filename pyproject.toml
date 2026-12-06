@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "filelisting"
-version = "1.4.0a"
+version = "1.4.0"
 description = "This project lists files under given paths."
 readme = "README.rst"
 keywords = []
@@ -32,14 +32,13 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "click>=8.2,<9",
     "expandpath>=1.1,<2",
-    "preparse>=1.1,<2",
 ]
 urls.Download = "https://pypi.org/project/filelisting/#files"
 urls.Index = "https://pypi.org/project/filelisting/"
 urls.Source = "https://github.com/johannes-programming/filelisting/"
 urls.Website = "https://filelisting.johannes-programming.online/"
+scripts.filelisting = "filelisting:main"
 
 [tool.ruff]
 line-length = 79

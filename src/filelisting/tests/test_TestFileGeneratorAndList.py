@@ -53,43 +53,44 @@ class TestFileGeneratorAndList(unittest.TestCase):
 
     def test_file_generator_expands_user_and_env(self: Self, /) -> None:
         env_dir: str
+        environ_dict: dict[str, Any]
         fh: io.TextIOWrapper
         file_path: str
-        files: list[str]
-        given: str
-        mock_user: Any
-        mock_vars: Any
         tmpdir: str
         with tempfile.TemporaryDirectory() as tmpdir:
-            # Put file under a directory referenced via env var
             env_dir = os.path.join(tmpdir, "envdir")
+            environ_dict = {
+                "HOME": tmpdir,
+                "USERPROFILE": tmpdir,
+                "MY_TEST_DIR": env_dir,
+                "MY_TEST_SUBDIR": "envdir",
+            }
             os.makedirs(env_dir)
 
             file_path = os.path.join(env_dir, "file.txt")
             with open(file_path, "w", encoding="utf-8") as fh:
                 fh.write("env")
 
-            # Set environment variable to env_dir
-            os.environ["MY_TEST_DIR"] = env_dir
-
-            # Use env var and tilde (~) in the path; we only really
-            # care that expanduser and expandvars are used in order.
-            # So we patch expanduser/expandvars to check the calls.
-            with (
-                patch("filelisting.core.os.path.expanduser") as mock_user,
-                patch("filelisting.core.os.path.expandvars") as mock_vars,
-            ):
-                # expanduser should just pass through, expandvars returns real path
-                mock_user.side_effect = lambda p: p  # no-op
-                mock_vars.side_effect = lambda p: p.replace(
-                    "$MY_TEST_DIR", env_dir
+            with patch.dict(os.environ, environ_dict):
+                self._test_file_generator_expands_user_and_env(
+                    file_path=file_path,
                 )
 
-                given = "$MY_TEST_DIR"
+    def _test_file_generator_expands_user_and_env(
+        self: Self,
+        /,
+        *,
+        file_path: str,
+    ) -> None:
+        files: list[str]
+        given: str
+        for given in (
+            "$MY_TEST_DIR",
+            os.path.join("~", "envdir"),
+            os.path.join("~", "$MY_TEST_SUBDIR"),
+        ):
+            with self.subTest(given=given):
                 files = list(filelisting.core.file_generator(given))
-
-                mock_user.assert_called_once_with(given)
-                mock_vars.assert_called_once_with(given)
                 self.assertEqual(files, [file_path])
 
     def test_file_list_wraps_file_generator(self: Self, /) -> None:
