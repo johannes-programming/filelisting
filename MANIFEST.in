@@ -1,2 +1,4 @@
+include run_tests.py
 recursive-include docs *.rst
-recursive-include src/filelisting *.toml
+recursive-include src *.toml
+recursive-include tests *.toml
