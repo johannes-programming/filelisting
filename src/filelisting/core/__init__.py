@@ -1,13 +1,20 @@
 from __future__ import annotations
 
-__all__: list[str] = ["file_generator", "file_list", "main"]
+__all__: list[str] = [
+    "file_generator",
+    "file_list",
+    "main",
+    "parse_args",
+    "run",
+]
 
+import argparse
+import logging
 import os
+from importlib import metadata
 from typing import TYPE_CHECKING, Any
 
-import click
 import expandpath
-import preparse
 
 if TYPE_CHECKING:
     from collections import abc
@@ -38,17 +45,54 @@ def file_list(*paths: Any) -> list[str]:
     return list(file_generator(*paths))
 
 
-@preparse.PreParser().click()
-@click.command(add_help_option=False)
-@click.help_option("-h", "--help")
-@click.version_option(None, "-V", "--version")
-@click.argument("paths", nargs=-1)
-def main(paths: abc.Iterable[str]) -> None:
+def main(args: abc.Iterable[str] | None = None) -> int:
+    space: argparse.Namespace
+    try:
+        space = parse_args(args)
+        run(*space.paths)
+    except SystemExit as exit:
+        if isinstance(exit.code, int):
+            return int(exit.code)
+        else:
+            return int(exit.code is not None)
+    except BaseException as exc:
+        logging.exception(exc)
+        return 1
+    else:
+        return 0
+
+
+def parse_args(args: abc.Iterable[str] | None = None) -> argparse.Namespace:
+    parser: argparse.ArgumentParser
+    version: str
+    parser = argparse.ArgumentParser(
+        add_help=False,
+        fromfile_prefix_chars="@",
+        prog="filelisting",
+    )
+    parser.add_argument(
+        "-h",
+        "--help",
+        action="help",
+        help="Print this message and return.",
+    )
+    version = "%(prog)s, " + metadata.version("filelisting")
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        help="Print version and return.",
+        version=version,
+    )
+    parser.add_argument(
+        "paths",
+        nargs="*",
+    )
+    return parser.parse_args(args)
+
+
+def run(*paths: str) -> None:
     "This command lists files under given paths."
     f: str
     for f in file_list(*paths):
-        click.echo(f)
-
-
-if __name__ == "__main__":
-    main()
+        print(f)
