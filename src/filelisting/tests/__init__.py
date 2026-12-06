@@ -1,6 +1,8 @@
-import unittest
+from __future__ import annotations
 
-__all__ = ["test"]
+__all__: list[str] = ["test"]
+
+import unittest
 
 
 def test() -> unittest.TextTestResult:
