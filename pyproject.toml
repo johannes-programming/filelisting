@@ -6,9 +6,10 @@ requires = [
 
 [project]
 name = "filelisting"
-version = "2.0.0"
+version = "2.0.0.post0"
 description = "This project lists files under given paths."
-readme = "README.rst"
+readme.content-type = "text/x-rst"
+readme.file = "README.rst"
 keywords = []
 license = "MIT"
 license-files = [
