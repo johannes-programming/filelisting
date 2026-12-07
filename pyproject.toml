@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "filelisting"
-version = "1.4.0"
+version = "2.0.0"
 description = "This project lists files under given paths."
 readme = "README.rst"
 keywords = []
@@ -32,7 +32,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "expandpath>=1.1,<2",
+    "open-arg<0.4,>=0.3",
 ]
 urls.Download = "https://pypi.org/project/filelisting/#files"
 urls.Index = "https://pypi.org/project/filelisting/"

@@ -1,0 +1,74 @@
+Introduction
+------------
+
+This project creates a ``list`` of the filesystem entries matching given
+patterns.
+
+Installation
+------------
+
+To install ``filelisting``, you can use ``pip``.
+Open your terminal and run:
+
+.. code-block:: shell
+
+    pip install filelisting
+
+Typing
+------
+
+The project is typed and configured to be checked with ``mypy`` in strict
+mode.
+
+Features
+--------
+
+``file_list(*include: str, exclude: Iterable[str] = ()) -> list[str]``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This function returns a sorted ``list[str]`` of the files matching the
+inclusion patterns but not the exclusion patterns.
+
+``main(args: Iterable[str] | None = None) -> int``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This function provides the CLI.
+
+``parse_args(args: Iterable[str] | None = None) -> Namespace``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This function parses the command-line arguments.
+
+``run(*include: str, exclude: Iterable[str] = (), outfile: str = "-") -> None``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This function prints the result of ``file_list``.
+
+Testing
+-------
+
+The tests of the project are in its ``tests/`` dir.
+They can be runs with the ``run_tests.py`` file.
+
+License
+-------
+
+This project is licensed under the MIT License.
+
+Links
+-----
+
+- Download: https://pypi.org/project/filelisting/#files
+- Index: https://pypi.org/project/filelisting/
+- Source: https://github.com/johannes-programming/filelisting/
+- Website: https://filelisting.johannes-programming.online/
+
+Impressum
+---------
+
+**Johannes Programming**
+
+- Name: Johannes
+- Email: johannes.programming@gmail.com
+- Homepage: https://www.johannes-programming.online/
+- Gravatar: https://www.johannes-programming.fyi/

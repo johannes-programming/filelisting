@@ -1,4 +1,10 @@
 include run_tests.py
+include tests/examples/.hidden.txt
+include tests/examples/other/README
 recursive-include docs *.rst
 recursive-include src *.toml
+recursive-include tests *.py
 recursive-include tests *.toml
+recursive-include tests/examples *.json
+recursive-include tests/examples *.log
+recursive-include tests/examples *.txt
