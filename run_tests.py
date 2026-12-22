@@ -1,3 +1,5 @@
+"""Run the identity function test suite."""
+
 from __future__ import annotations
 
 __all__: list[str] = ["main", "test"]
@@ -7,10 +9,12 @@ import unittest
 
 
 def main() -> int:
+    """Return an exit status for the test suite."""
     return int(not test().wasSuccessful())
 
 
 def test() -> unittest.TextTestResult:
+    """..."""
     loader: unittest.TestLoader
     runner: unittest.TextTestRunner
     suite: unittest.TestSuite
