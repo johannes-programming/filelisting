@@ -1,4 +1,4 @@
-"""..."""
+"""Parse command-line arguments for TOML sorting."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 def parse_args(args: abc.Iterable[str] | None = None) -> argparse.Namespace:
-    """Parse CLI args."""
+    """Parse TOML sorting command-line arguments."""
     parser: argparse.ArgumentParser
     parser = argparse.ArgumentParser(
         description="Sort TOML.",
@@ -34,6 +34,11 @@ def parse_args(args: abc.Iterable[str] | None = None) -> argparse.Namespace:
         action="append_const",
         const=Selector.ALL_KEYS,
         dest="instructions",
+    )
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
     )
     parser.add_argument(
         "--index",

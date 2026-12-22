@@ -1,8 +1,9 @@
-"""..."""
+"""Provide the TOML sorting command-line entry point."""
 
 from __future__ import annotations
 
 __all__: list[str] = ["main"]
+
 
 import logging
 from typing import TYPE_CHECKING, Any
@@ -16,7 +17,7 @@ if TYPE_CHECKING:
 
 
 def main(args: abc.Iterable[str] | None = None) -> int:
-    """..."""
+    """Run the TOML sorting command-line interface."""
     include: abc.Sequence[str]
     kwargs: dict[str, Any]
     space: argparse.Namespace

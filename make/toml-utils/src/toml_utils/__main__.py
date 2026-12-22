@@ -1,4 +1,4 @@
-"""..."""
+"""Run the TOML utilities as a module."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""..."""
+"""Expose the TOML sorting interface."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""..."""
+"""Retrieve values from TOML files."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def get_from_file(
     infile: str,
     keys: abc.Iterable[str],
 ) -> Any:
-    """..."""
+    """Retrieve a nested value from a TOML file by its keys."""
     data: dict[str, Any] | list[Any]
     stream: io.BufferedReader
     x: str
@@ -39,7 +39,7 @@ def get_from_file(
 
 
 def main(args: abc.Iterable[str] | None = None) -> int:
-    """..."""
+    """Run the TOML retrieval command-line interface."""
     space: argparse.Namespace
     try:
         space = parse_args(args)
@@ -57,7 +57,7 @@ def main(args: abc.Iterable[str] | None = None) -> int:
 
 
 def parse_args(args: abc.Iterable[str] | None = None) -> argparse.Namespace:
-    """..."""
+    """Parse TOML retrieval command-line arguments."""
     parser: argparse.ArgumentParser
     parser = argparse.ArgumentParser(
         add_help=False,
@@ -110,7 +110,7 @@ def run(
     outstring: str = "%s\n",
     overwrite: bool = False,
 ) -> None:
-    """..."""
+    """Write the first matching formatted TOML value or the default."""
     ans: object
     infile: str
     keys_: list[str]

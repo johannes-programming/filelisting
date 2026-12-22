@@ -1,4 +1,4 @@
-"""..."""
+"""Define the supported TOML sorting instructions."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import enum
 
 
 class Instruction(enum.Enum):
-    """..."""
+    """Represent ascending and descending sorting instructions."""
 
     SORT = False
     SORT_REVERSE = True

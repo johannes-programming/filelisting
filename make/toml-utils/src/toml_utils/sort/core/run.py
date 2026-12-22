@@ -1,4 +1,4 @@
-"""..."""
+"""Apply sorting instructions to TOML data and files."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 def parse_instructions(
     instructions: abc.Iterable[Instruction | Selector | int | str] = (),
 ) -> list[tuple[Instruction, list[Selector | int | str]]]:
-    """..."""
+    """Group sorting instructions with their path selectors."""
     ans: list[tuple[Instruction, list[Selector | int | str]]]
     x: Instruction | Selector | int | str
     ans = list()
@@ -38,7 +38,7 @@ def run(
     exclude: abc.Iterable[str] = (),
     instructions: abc.Iterable[Instruction | Selector | int | str] = (),
 ) -> None:
-    """..."""
+    """Apply sorting instructions to all matching TOML files."""
     file: str
     parsed: list[tuple[Instruction, list[Selector | int | str]]]
     parsed = parse_instructions(instructions)
@@ -52,7 +52,7 @@ def run_instruction_on_data(
     instruction: Instruction,
     keys: list[Selector | int | str],
 ) -> dict[str, Any]:
-    """..."""
+    """Apply a sorting instruction to a TOML document."""
     return run_instruction_along_keys(  # type: ignore[no-any-return]
         data,
         instruction=instruction,
@@ -66,7 +66,7 @@ def run_instruction_along_keys(
     instruction: Instruction,
     keys: list[Selector | int | str],
 ) -> Any:
-    """..."""
+    """Apply a sorting instruction along a selector path."""
     head: Selector | int | str
     rest: list[Selector | int | str]
     if not len(keys):
@@ -99,7 +99,7 @@ def run_instruction_on_all_keys(
     instruction: Instruction,
     keys: list[Selector | int | str],
 ) -> dict[str, Any]:
-    """..."""
+    """Apply a sorting instruction to every table entry."""
     key: str
     if not isinstance(data, dict):
         raise TypeError(
@@ -120,7 +120,7 @@ def run_instruction_on_all_indices(
     instruction: Instruction,
     keys: list[Selector | int | str],
 ) -> list[Any]:
-    """..."""
+    """Apply a sorting instruction to every list element."""
     index: int
     if not isinstance(data, list):
         raise TypeError(
@@ -139,18 +139,18 @@ def run_instruction_on_all_indices(
 def run_instruction_on_value(
     data: dict[str, Any], *, reverse: bool
 ) -> dict[str, Any]:
-    """..."""
+    """Sort a table by its keys."""
 
 
 @overload
 def run_instruction_on_value(data: list[Any], *, reverse: bool) -> list[Any]:
-    """..."""
+    """Sort a list by its values."""
 
 
 def run_instruction_on_value(
     data: dict[str, Any] | list[Any], *, reverse: bool
 ) -> dict[str, Any] | list[Any]:
-    """..."""
+    """Sort a table by its keys or a list by its values."""
     if isinstance(data, dict):
         return dict(sorted(data.items(), reverse=reverse))
     if isinstance(data, list):
@@ -165,7 +165,7 @@ def run_instructions_on_file(
     *,
     parsed: list[tuple[Instruction, list[Selector | int | str]]],
 ) -> None:
-    """..."""
+    """Apply sorting instructions to a TOML file in place."""
     data: dict[str, Any]
     instruction: Instruction
     istream: io.BufferedReader

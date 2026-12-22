@@ -1,4 +1,4 @@
-"""..."""
+"""Provide utilities for working with TOML files."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 def main(args: abc.Iterable[str] | None = None) -> int:
-    """..."""
+    """Run the TOML utilities command-line interface."""
     parsed: list[str]
     parser: SuperParser
     try:
@@ -68,7 +68,7 @@ def run(
     *args: Any,
     **kwargs: Any,
 ) -> None:
-    """..."""
+    """Dispatch to the requested TOML utility."""
     if util == "canonicalize":
         canonicalize.run(*args, **kwargs)
     elif util == "get":

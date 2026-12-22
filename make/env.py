@@ -1,4 +1,4 @@
-"""..."""
+"""Manage conda environments."""
 
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ def main(args: abc.Iterable[str] | None = None) -> int:
 
 
 def parse_args(args: abc.Iterable[str] | None = None, /) -> argparse.Namespace:
-    """Parse the CLI args."""
+    """Parse environment management command-line arguments."""
     parser: argparse.ArgumentParser
     parser = argparse.ArgumentParser(fromfile_prefix_chars="@")
     # parser.add_argument("--errfile", default="-")

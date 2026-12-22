@@ -1,4 +1,4 @@
-"""..."""
+"""Canonicalize project configuration in pyproject.toml files."""
 
 from __future__ import annotations
 
@@ -177,7 +177,7 @@ SELECT: Final[tuple[str, ...]] = (
 
 
 def get_scripts(file: str, /) -> dict[str, str]:
-    """..."""
+    """Discover entry points for Python packages with a main module."""
     ans: dict[str, str]
     mainfile: Path
     name: str
@@ -192,10 +192,12 @@ def get_scripts(file: str, /) -> dict[str, str]:
 
 def main(args: abc.Iterable[str] | None = None) -> int:
     """..."""
-    space: argparse.Namespace
+    include: abc.Sequence[str]
+    kwargs: dict[str, Any]
     try:
-        space = parse_args(args)
-        run(*space.include)
+        kwargs = vars(parse_args(args))
+        include = kwargs.pop("include")
+        run(*include, **kwargs)
     except SystemExit as exit:
         if isinstance(exit.code, int):
             return int(exit.code)
@@ -209,7 +211,7 @@ def main(args: abc.Iterable[str] | None = None) -> int:
 
 
 def parse_args(args: abc.Iterable[str] | None = None) -> argparse.Namespace:
-    """..."""
+    """Parse project canonicalization command-line arguments."""
     parser: argparse.ArgumentParser
     parser = argparse.ArgumentParser(
         description="Canonicalize project.",
@@ -225,14 +227,14 @@ def parse_args(args: abc.Iterable[str] | None = None) -> argparse.Namespace:
 
 
 def run(*include: str, exclude: abc.Iterable[str] = ()) -> None:
-    """..."""
+    """Canonicalize all matching project files."""
     file: str
     for file in filelisting.file_list(*include, exclude=exclude):
         run_file(file)
 
 
 def run_file(pyproject: str, /) -> None:
-    """..."""
+    """Canonicalize a project file in place."""
     data: dict[str, Any]
     instream: io.BufferedReader
     outstream: io.BufferedWriter
@@ -247,7 +249,7 @@ def run_file(pyproject: str, /) -> None:
 
 
 def run_file_project(data: dict[str, Any], /, *, file: str) -> dict[str, Any]:
-    """..."""
+    """Canonicalize the project metadata table."""
     name: str
     name = canonicalize_name(data["name"])
     data.setdefault("dependencies", [])
@@ -267,7 +269,7 @@ def run_file_project(data: dict[str, Any], /, *, file: str) -> dict[str, Any]:
 
 
 def run_file_project_dependency(dependency: str) -> str:
-    """..."""
+    """Canonicalize a dependency requirement name."""
     req: Requirement
     req = Requirement(dependency)
     req.name = canonicalize_name(req.name)
@@ -275,7 +277,7 @@ def run_file_project_dependency(dependency: str) -> str:
 
 
 def run_file_tool(data: dict[str, Any], /) -> dict[str, Any]:
-    """..."""
+    """Canonicalize the tool configuration table."""
     data["mypy"] = run_file_tool_mypy(data.get("mypy", dict()))
     data["pyproject-fmt"] = run_file_tool_pyproject_fmt(
         data.get("pyproject-fmt", dict())
@@ -285,7 +287,7 @@ def run_file_tool(data: dict[str, Any], /) -> dict[str, Any]:
 
 
 def run_file_tool_mypy(data: dict[str, Any], /) -> dict[str, Any]:
-    """..."""
+    """Set default mypy configuration values."""
     data.setdefault("files", ["."])
     data.setdefault("python_version", "3.11")
     data.setdefault("strict", True)
@@ -293,7 +295,7 @@ def run_file_tool_mypy(data: dict[str, Any], /) -> dict[str, Any]:
 
 
 def run_file_tool_pyproject_fmt(data: dict[str, Any], /) -> dict[str, Any]:
-    """..."""
+    """Set default pyproject-fmt configuration values."""
     data.setdefault("indent", 4)
     data.setdefault("keep_full_version", True)
     data.setdefault("max_supported_python", "3.15")
@@ -301,7 +303,7 @@ def run_file_tool_pyproject_fmt(data: dict[str, Any], /) -> dict[str, Any]:
 
 
 def run_file_tool_ruff(data: dict[str, Any], /) -> dict[str, Any]:
-    """..."""
+    """Set default Ruff settings and required lint rules."""
     data.setdefault("indent-width", 4)
     data.setdefault("line-length", 79)
     data.setdefault("preview", False)
@@ -316,7 +318,7 @@ def run_file_tool_ruff(data: dict[str, Any], /) -> dict[str, Any]:
 
 
 def run_file_tool_ruff_select(data: list[str]) -> list[str]:
-    """..."""
+    """Merge numeric lint rule codes with the required rules."""
     ans: list[str]
     ans = [x for x in data if (set(string.digits) & set(x))]
     ans = list(sorted({*ans, *SELECT}))
