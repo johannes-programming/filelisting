@@ -1,3 +1,5 @@
+"""..."""
+
 from __future__ import annotations
 
 __all__: list[str] = [
@@ -25,6 +27,7 @@ if TYPE_CHECKING:
 def iter_files(
     *args: str,
 ) -> abc.Iterator[tuple[tuple[int, int], str]]:
+    """..."""
     arg: str
     file: str
     stat: os.stat_result
@@ -40,7 +43,7 @@ def file_list(
     *include: str,
     exclude: abc.Iterable[str] = (),
 ) -> list[str]:
-    "This generator yields the files under the given path."
+    """This generator yields the files under the given path."""
     ans: dict[tuple[int, int], str]
     file: str
     key: tuple[int, int]
@@ -53,6 +56,7 @@ def file_list(
 
 
 def main(args: abc.Iterable[str] | None = None) -> int:
+    """..."""
     include: abc.Iterable[str]
     kwargs: dict[str, Any]
     space: argparse.Namespace
@@ -74,6 +78,7 @@ def main(args: abc.Iterable[str] | None = None) -> int:
 
 
 def parse_args(args: abc.Iterable[str] | None = None) -> argparse.Namespace:
+    """..."""
     parser: argparse.ArgumentParser
     version: str
     parser = argparse.ArgumentParser(
@@ -117,6 +122,7 @@ def run(
     exclude: abc.Iterable[str] = (),
     outfile: str = "-",
 ) -> None:
+    """..."""
     file: str
     stream: io.TextIOWrapper
     with open_arg(outfile, mode="w") as stream:
